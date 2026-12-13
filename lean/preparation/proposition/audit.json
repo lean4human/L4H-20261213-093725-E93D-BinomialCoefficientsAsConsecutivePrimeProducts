@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For rows zero through three the bounds cannot both hold. At row four the second column is included. Requiring a strict rather than weak inequality at a cutoff also gives the same frequency condition by increasing the cutoff.",
+      "clause": "infinitely-many-rows",
+      "conclusion": "The positive answer is an unbounded set of qualifying rows. Its negation is a row cutoff above which there is no qualifying column with a consecutive-prime representation.",
+      "definitions": "The row predicate requires a binomial coefficient to equal a product over a consecutive interval of the increasing prime enumeration. The interval uses zero-based indexing with an excluded upper endpoint.",
+      "dependencies": "The closed declaration refers only to Mathlib definitions. The pinned Formal Conjectures statement on lines 38 through 41 confirms the quantifier order and supplies no proof.",
+      "hypotheses": "The only admissibility conditions on a witness column are the inclusive lower bound of two and the inclusive upper bound of the row minus two, as written by Bloom’s E386.",
+      "nonvacuity": "Row twenty-one and column two yield the product of the first four primes. Infinitely many qualifying rows would require witnesses beyond this and every other fixed row.",
+      "quantifiers": "On natural numbers, frequency at the at-top filter means that every cutoff has some qualifying row at or above it. The column and prime endpoints are existentially bound inside the chosen row.",
+      "scope_and_credit": "The wording follows Erdős and Graham’s infinitude question under Bloom’s explicit range. Martins’s global theorem would give the negative answer under its two added hypotheses. These hypotheses are absent from the frozen proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper limit for a row below two saturates at zero. Rows two and three have upper limits below two as well. Row four first admits column two, and the two endpoint columns may coincide.",
+      "clause": "admissible-columns",
+      "conclusion": "The conjunction admits exactly the columns from two through the row number minus two, so an equality qualifies only when its column belongs to the registered interval.",
+      "definitions": "The displayed integer column can be represented as a natural number since it is at least two. When a legal column exists the row is at least four, so natural subtraction agrees with ordinary subtraction here.",
+      "dependencies": "This domain correspondence uses ordinary natural-number order and subtraction. No literature result is required to translate the integer column into a natural-number witness.",
+      "hypotheses": "The lower bound excludes the first two column indices, zero and one. The upper bound excludes the last two indices, the row number and the row number minus one.",
+      "nonvacuity": "The second column of row four is admissible and has value six, the product of two and three. Thus the lower and upper bounds can hold together.",
+      "quantifiers": "The column witness is chosen for a particular row. Both inclusive bound tests apply to that same witness and precede the existential choice of the prime block.",
+      "scope_and_credit": "Bloom’s E386 explicitly provides these bounds. The 1980 book’s example and following discussion supply the historical context and include column two. The separate deeper-interior suggestion has stronger bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If q is at most p then the product is one, so equality is impossible in an admissible column. Using q equal to p plus one represents a single prime and is consistent with the source definition.",
+      "clause": "consecutive-prime-block",
+      "conclusion": "Equality with the finite product enforces every consecutive prime in the chosen block exactly once. In either representation, translating the endpoints preserves the ordered list of primes and its product.",
+      "definitions": "Nat.nth Nat.Prime at zero denotes two and then lists larger primes in order. Finset.Ico p q includes all indices from p up to but excluding q. A one-based block from a through b corresponds to p equal to a minus one and q equal to b.",
+      "dependencies": "The match uses Mathlib’s natural prime enumeration, half-open finite intervals, finite products and binomial coefficients. The endpoint conversion is elementary and independent of the cited partial results.",
+      "hypotheses": "The README specifies a nonempty prime block. Lean’s inclusive column bounds imply that the binomial coefficient is at least the row’s second coefficient by symmetry and unimodality, hence at least six.",
+      "nonvacuity": "For the example, the Lean starting index is zero and the excluded endpoint is four. This selects precisely two, three, five and seven.",
+      "quantifiers": "For a legal row and column, there must exist two natural-number endpoints. The endpoints may depend on both choices and quantify over every possible finite consecutive prime block.",
+      "scope_and_credit": "The powers and gaps absent from consecutive blocks are excluded by the source definition and the enumeration. Martins v1 uses the same nonempty prime-block convention in section 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "By symmetry the reflected column of an admissible witness is admissible. Counting both does not affect row infinitude. Finite sets of row witnesses also yield only finitely many admissible pairs.",
+      "clause": "dependent-witnesses",
+      "conclusion": "An infinite family with a fixed column would suffice for a positive answer. A negative answer needs one cutoff valid for all admissible columns, including columns that grow with the row.",
+      "definitions": "The filter predicate is the existence of a valid column and block at that row. The finite admissible column set for each row makes the row projection infinite exactly when the set of qualifying row-column pairs is infinite.",
+      "dependencies": "The comparison uses the quantifier nesting in the target and finite row fibers. The upstream file puts its fixed-column variants in separate declarations at lines 48 and 57.",
+      "hypotheses": "Only the common column bounds apply in each row. Each selected prime block is consecutive and may begin at any prime. The witnesses carry no uniform bound or prescribed length.",
+      "nonvacuity": "The second column of row twenty-one and the third column of row seven provide examples with different column and prime-block witnesses.",
+      "quantifiers": "Each row witness may use any admissible column and any qualifying block. There is no column or block quantified outside Filter.Frequently, so neither witness needs to be shared across rows.",
+      "scope_and_credit": "The Formal Conjectures main statement permits varying columns. Erdős and Graham’s remarks about the second column concern a restricted problem. Finiteness for each fixed column alone does not provide the uniform cutoff required here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The example uses the included lower column endpoint and begins the block at prime two. No preceding prime or additional factor is required by the definition.",
+      "clause": "row-twenty-one",
+      "conclusion": "The example establishes one qualifying row and demonstrates the meaning of the predicate. It contributes no claim of a uniform cutoff or of unbounded qualifying rows.",
+      "definitions": "The binomial coefficient at row twenty-one and column two equals two hundred ten. The product over the first four increasing primes has the same value.",
+      "dependencies": "The example requires elementary binomial evaluation and the first four primes. The quoted Lean expression shows where the witnesses go and contains no inserted numeral or proof.",
+      "hypotheses": "Two lies between two and nineteen in row twenty-one. The index interval from zero inclusive to four exclusive is nonempty and selects four consecutive primes.",
+      "nonvacuity": "Direct arithmetic gives twenty-one times twenty divided by two, which equals two times three times five times seven. Both frozen languages present this same example.",
+      "quantifiers": "The example instantiates the inner existential predicate at row twenty-one. The outer frequency assertion still quantifies over every cutoff and is the open question.",
+      "scope_and_credit": "The example appears on printed page 74 of Erdős and Graham’s book. It is separate from Weisenberg’s four deeper-interior counterexamples and from the later bounded searches.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b0f1565d021aa0749ef9ef27bcd28de9fd9cdfafb2c04584dcd34393056be03f",
+  "repository": "lean4human/L4H-20261213-093725-E93D-BinomialCoefficientsAsConsecutivePrimeProducts",
+  "reviewer_operation": "site-review-d_8YZ_rcwYWPvRbXUR2Cs-XXoK90PayH0_1pl_WrXZ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős and Graham’s 1980 book, Old and New Problems and Results in Combinatorial Number Theory, Monographies de L’Enseignement Mathématique 28, section 8, printed page 74 (PDF page 70), asks “Can $\\binom{n}{k}$ be the product of consecutive primes infinitely often?” and gives the row twenty-one example. The book does not write the column range in the question sentence. Its next sentence singles out the second and deeper columns. With an outer column of index one or row number minus one, every prime row gives a trivial single-prime example. Bloom’s E386 explicitly specifies the inclusive range from two to the row number minus two. Martins v1, section 1, restates that range and asks for an infinite set of pairs. Infinitely many qualifying rows yield infinitely many admissible pairs. Conversely, any finite set of rows contains only finitely many admissible columns in total, so infinitely many qualifying pairs must occur in infinitely many rows. Even if one counts distinct coefficient values, each value occurs in only finitely many admissible rows because every admissible coefficient is at least the second coefficient of its row, which grows without bound. These readings give exactly the unbounded row predicate and its complement, eventual failure in every admissible column. The book describes the difficulty of proving second-column finiteness and suggests that no deeper interior entry ever qualifies. A proof of infinitely many second-column witnesses would prove E386, whereas a proof of second-column finiteness would leave the varying-column question open. The four deeper-interior examples credited to Desmond Weisenberg disprove that separate nonexistence suggestion. In row seven, column three is admissible even under the deeper bounds, and its value is thirty-five, the product of the consecutive primes five and seven. The index records E386 as open with last update on 2025-08-31. Its proof-claim listing points to Martins v1. Theorem 12.7 there gives full finiteness under both a signed-prime-logarithm separation assumption for the second column and a uniform exclusion of smooth runs for larger columns. Its unconditional structural restrictions, bounded counts and short-block results do not settle infinitude. OEIS A280992 and Mysore’s claims 4, 7, 12 and 14 concern the triangular case, and the cited Formal Conjectures file supplies an admitted statement. None is a complete unconditional solution to the registered proposition. The book citation, authors and source year match the edition. Bloom indexes the question, Weisenberg supplies examples, Martins supplies partial and conditional results, and Formal Conjectures supplies Lean wording. The number-theory and prime-numbers subjects match the mathematical content and the source’s direction. E386 is indexed under number theory and binomial coefficients, and the upstream declaration uses AMS 11. The frozen and administrative English and Chinese titles, statements, assumptions and source lines agree. KaTeX 0.19.1 rendered all 62 actual formula occurrences across the frozen and administrative text copies, with 21 formula occurrences in the frozen bilingual manuscript. The frozen Target.lean SHA-256 matches the review digest. Sources. https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=70 https://www.erdosproblems.com/386 https://www.erdosproblems.com/forum/thread/386/proof-claims https://zenodo.org/records/23037725 https://oeis.org/A280992 https://github.com/sriharimysore/erdos-386-k2/blob/3330a2b6678ecc347d57b2d5f4cdabefb119145d/CLAIMS.md#L16-L26 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/386.lean#L38-L60",
+  "source_digest": "22e8f425dabbbe99bc9299dfac91f3eb335dead0a850c85782ad80cad673cf9c",
+  "target_id": "proposition"
+}
