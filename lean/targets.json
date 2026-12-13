@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "903cab56eca2b74ebb82a6d6ced8b5f0879aeedcfef49c3640328d69228f55a2",
-      "source": {
-        "revision": "67d6d037fabce4e0a7a669b6543de8f2ddedf3a4",
-        "path": "README.md",
-        "sha256": "22e8f425dabbbe99bc9299dfac91f3eb335dead0a850c85782ad80cad673cf9c",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Section 8, printed page 74, paragraph asking whether a binomial coefficient can be a product of consecutive primes infinitely often. Erdős Problems indexes it as Problem 386.",
-        "prior_credit": "Paul Erdős and Ronald L. Graham posed the problem. Thomas F. Bloom’s index makes the nontrivial range explicit and credits Desmond Weisenberg with the interior counterexamples. Pedro Martins proved structural restrictions and conditional finiteness. The Formal Conjectures project supplied the Lean formulation."
-      },
       "reading": {
         "en": {
           "statement": "Are there infinitely many natural numbers $n$ for which there is an integer $k$ with $2\\le k\\le n-2$ such that $\\binom{n}{k}$ is a product of consecutive primes? One example is $\\binom{21}{2}=2\\cdot 3\\cdot 5\\cdot 7$.",
@@ -36,7 +23,44 @@
           "title": "非平凡二项式系数能否无穷次成为连续素数之积（埃尔德什问题 386）",
           "value": "形式化目标可用于核验关于杨辉三角无穷多行的解答。每一行可以选取不同的二项式系数和不同的连续素数段。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Rows below four have no admissible column even with truncated natural subtraction. Row four allows its second column. The four outer columns are excluded. A block of length one is represented by consecutive endpoints, and an empty interval cannot witness an admissible coefficient.",
+        "correspondence": {
+          "conclusion": "On the natural numbers, Filter.Frequently at Filter.atTop means that for each row cutoff some row at or above it satisfies the predicate. A proof supplies unbounded qualifying rows. A disproof supplies an eventual cutoff beyond which every admissible column fails.",
+          "correspondence": "Every legal textbook witness gives Lean endpoints by subtracting one from the starting index and taking the final index as the exclusive upper endpoint. Conversely, any Lean witness uses a nonempty interval because an empty product is one and an admissible coefficient is at least six.",
+          "definitions": "Nat.choose gives the binomial coefficient. Nat.nth Nat.Prime enumerates the primes in increasing order beginning with two at index zero. Finset.Ico p q covers all indices starting at p up to but excluding q. For a nonempty interval, the one-based inclusive endpoints are p plus one and q.",
+          "hypotheses": "The row and all witnesses range over natural numbers. The registered integer column is at least two, so it is faithfully represented by a natural number. The lower and upper column bounds jointly imply that the row number is at least four.",
+          "reviewer": "site-review-d_8YZ_rcwYWPvRbXUR2Cs-XXoK90PayH0_1pl_WrXZ8",
+          "scope": "The proposition captures the full variable-column question. The book also discusses the second column and conjectures that no deeper interior coefficient qualifies. The second-column infinitude question is a distinct restriction. Weisenberg’s finite examples refute the deeper-interior nonexistence suggestion while leaving the main infinitude question open.",
+          "source_statement": "Erdős and Graham ask in section 8, printed page 74, whether a binomial coefficient can be the product of consecutive primes infinitely often. Bloom’s E386 states the intended nontrivial column range explicitly. The frozen English and Chinese question ask for infinitely many qualifying rows within that range."
+        },
+        "dependencies": "The file directly defines a closed Prop with Mathlib’s natural binomial coefficients, finite products, prime enumeration and filters. The upstream conjecture supplies a statement for comparison. Its admitted proof is not a premise of the target.",
+        "domains": "The natural row domain, nonnegative column witnesses and zero-based prime indices match the intended positive inputs after the column bounds and the index conversion. Each fixed row contains finitely many admissible columns.",
+        "evidence": {
+          "audit_sha256": "eab843cfa08bab618f87e7cf3f0de8df916effa3f58947a6216d38d170bef5bc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b0f1565d021aa0749ef9ef27bcd28de9fd9cdfafb2c04584dcd34393056be03f"
+        },
+        "nonvacuity": "Row twenty-one and its second column give two hundred ten, the product of the first four primes. This verifies the row predicate at one row. Infinitude requires a qualifying row at every cutoff.",
+        "preparer": "site-publication-67d6d037fabce4e0a7a669b6543de8f2ddedf3a4",
+        "reviewer": "site-review-d_8YZ_rcwYWPvRbXUR2Cs-XXoK90PayH0_1pl_WrXZ8",
+        "source_sha256": "22e8f425dabbbe99bc9299dfac91f3eb335dead0a850c85782ad80cad673cf9c",
+        "target_digest": "903cab56eca2b74ebb82a6d6ced8b5f0879aeedcfef49c3640328d69228f55a2"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 8, printed page 74, paragraph asking whether a binomial coefficient can be a product of consecutive primes infinitely often. Erdős Problems indexes it as Problem 386.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the problem. Thomas F. Bloom’s index makes the nontrivial range explicit and credits Desmond Weisenberg with the interior counterexamples. Pedro Martins proved structural restrictions and conditional finiteness. The Formal Conjectures project supplied the Lean formulation.",
+        "revision": "67d6d037fabce4e0a7a669b6543de8f2ddedf3a4",
+        "sha256": "22e8f425dabbbe99bc9299dfac91f3eb335dead0a850c85782ad80cad673cf9c"
+      },
+      "state": "ready",
+      "target_digest": "903cab56eca2b74ebb82a6d6ced8b5f0879aeedcfef49c3640328d69228f55a2"
     }
   }
 }
