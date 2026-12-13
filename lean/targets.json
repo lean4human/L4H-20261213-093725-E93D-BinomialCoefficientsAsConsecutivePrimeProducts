@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-093725-E93D-BinomialCoefficientsAsConsecutivePrimeProducts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "903cab56eca2b74ebb82a6d6ced8b5f0879aeedcfef49c3640328d69228f55a2",
+      "source": {
+        "revision": "0f910f314fdeac70b03fdfb0f50ae13d6a5a8f3a",
+        "path": "README.md",
+        "sha256": "96099cd094ce283e9ef6b06ac2cde3d46880324f14ddc6ab6f1ea4b7aaa5c0a6",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 8, printed page 74, paragraph asking whether a binomial coefficient can be a product of consecutive primes infinitely often. Erdős Problems indexes it as Problem 386.",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the problem. Thomas F. Bloom’s index makes the nontrivial range explicit and credits Desmond Weisenberg with the interior counterexamples. Pedro Martins proved structural restrictions and conditional finiteness. The Formal Conjectures project supplied the Lean formulation."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many natural numbers $n$ for which there is an integer $k$ with $2\\le k\\le n-2$ such that $\\binom{n}{k}$ is a product of consecutive primes? One example is $\\binom{21}{2}=2\\cdot 3\\cdot 5\\cdot 7$.",
+          "title": "Can Nontrivial Binomial Coefficients Be Products of Consecutive Primes Infinitely Often? (Erdős Problem 386)",
+          "value": "The formal statement makes it possible to check answers about infinitely many rows of Pascal’s triangle. Each row can use a different entry and a different block of primes."
+        },
+        "zh": {
+          "statement": "是否有无穷多个自然数 $n$，使得对每个这样的 $n$，存在一个满足 $2\\le k\\le n-2$ 的整数 $k$，令二项式系数 $\\binom{n}{k}$ 是连续素数之积？例如，$\\binom{21}{2}=2\\cdot 3\\cdot 5\\cdot 7$。",
+          "title": "非平凡二项式系数能否无穷次成为连续素数之积（埃尔德什问题 386）",
+          "value": "形式化目标可用于核验关于杨辉三角无穷多行的解答。每一行可以选取不同的二项式系数和不同的连续素数段。"
+        }
+      }
+    }
+  }
 }
